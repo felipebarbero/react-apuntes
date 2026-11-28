@@ -725,7 +725,7 @@ export const godot = {
     // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
     {
       slug: 'godot-process',
-      title: 'Process / _process(delta)',
+      title: 'Process / _process()',
       keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot process', 'godot process conceptos'],
       summary: '',
       sections: [
@@ -1546,7 +1546,7 @@ export const godot = {
           content: [
             { 
               type: 'p', 
-              text: 'Comparemos <b>"velocity"</b> (velocidad) con <b>"speed"</b> (rapidez). Si digo que un auto se esta moviendo a 100 Km/h, eso te dice <b>que tan rápido se mueve</b> y eso es <b>"speed"</b>. Ahora, si digo que el auto se esta moviendo a 100 Km/h hacia el este, entoncestambien sabes la dirección ademas de que tan rápido se mueve, y eso es <b>"velocity"</b>.' 
+              text: 'Comparemos <b>"velocity"</b> (velocidad) con <b>"speed"</b> (rapidez). Si digo que un auto se esta moviendo a 100 Km/h, eso te dice <b>que tan rápido se mueve</b> y eso es <b>"speed"</b> (rapidez). Ahora, si digo que el auto se esta moviendo a 100 Km/h hacia el este, entoncestambien sabes la dirección ademas de que tan rápido se mueve, y eso es <b>"velocity"</b> (velocidad).' 
             },
             {
               type: 'image',
@@ -1591,7 +1591,7 @@ export const godot = {
       ],
     },
     // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-    // :::::::::::::::::::::::::::: VELOCITY ::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: NORMALIZE ::::::::::::::::::::::::::::
     // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
     {
       slug: 'godot-normalize',
@@ -1652,6 +1652,432 @@ export const godot = {
               paragraphs: [
                 '<b>= misma dirección, largo 1</b>',
                 '`velocity = direction.normalized() * speed`',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: INPUT ACTIONS ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-input-actions',
+      title: 'Input Actions',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot input actions', 'godot input actions conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES INPUT ACTIONS EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es una Input Action en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que quieres mover a tu jugador a la izquierda. Podrías escribir <b>"si la tecla A es presionada, muevete a la izquierda"</b> y funcionaría, pero ahora alguien quiere usar las <b>flechas del teclado</b> para moverse, o un <b>control de videojuegos</b>, etc.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, queremos que el código del movimiento se preocupe por cual bóton físico presiono el usuario? <b>No realmente.</b>' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_24-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Lo que nos importa realmente es la <b>"acción"</b> que el usuario quiere realizar. <b>"move_left", "move_right", "move_up", "move_down", etc.</b> Es por esto que Godot tiene <b>"Input Actions"</b> para nosotros.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Una <b>"acción"</b> describe <b>"que cosa quiere hacer el usuario"</b>, y no "qué boton usaron para hacerlo". Entonces conectamos <b>"A"</b>, <b>"la flecha izquierda"</b> o un <b>"stick de control"</b> a la misma acción <b>"move_left"</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Luego, nuestro código de movimiento solo necesita preguntar <b>"esta ocurriendo move_left?"</b>, no importa que botón lo activó.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_24-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Para el movimiento en <b>cuatro direcciones</b> Godot nos da una función útil, <b>Input.get_vector</b>. Le damos las cuatro acciones <b>"move_left"</b>, <b>"move_right"</b>, <b>"move_up"</b> y <b>"move_down"</b>, y Godot las combina en un <b>Vector2</b> para nosotros.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Si precionamos "derecha", el vector apunta hacia la derecha. Preciona "arriba", y el vector apunta hacia arriba. Preciona "derecha" y "arriba" al mismo tiempo, y el vector apunta en diagonal. Y porque "get_vector" limita el largo a un máximo de 1, el movimiento diagonal no se vuelve mas rapido.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_24-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, la idea importante es que <b>"botones de teclado"</b> y <b>"botones de control"</b> son los inputs físicos. Las <b>"acciones"</b> describen que significan esos inputs dentro del videojuego. Y "Input.get_vector" convierte las acciones de movimiento en direcciones hacia donde nuestro jugador debiera moverse.' 
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Input Actions',
+              paragraphs: [
+                '<b>Botones -> Acciones -> Dirección</b>',
+                '`var dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")`',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: MOVE_AND_SLIDE() ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-move-and-slide',
+      title: 'move_and_slide()',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot move and slide', 'godot move and slide conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES MOVE_AND_SLIDE() EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es move_and_slide() en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que tu personaje esta quieto, luego presionas "derecha" y ahora tu juego sabe que la direccion es "derecha" y "speed" (rapidez) es 200 pixeles por segundo. En Godot, esa informacion es guardada en <b>"velocity"</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'entonces <b>velocity</b> describe <b>como deberia moverse el personaje</b>, pero ahora tenemos un problema, el personaje sigue quieto ahi, pero porque?' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_25-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Esto ocurre porque <b>velocity</b> solo <b>describe el movimiento</b>, pero <b>no lo aplica</b>. Puedes pensar en esto como una nota pegada al personaje, la cual describe lo que debe hacer el personaje, pero la nota misma no mueve al personaje. Para mover realmente al personaje, necesitas usar <b>move_and_slide()</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_25-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Su propio nombre explica lo que hace, <b>"move"</b> (mueve el cuerpo) y <b>"slide"</b> (desliza sobre la superficie), que significa que si choca con algo puede <b>"deslizarse"</b> por el objeto en vez de detenerse frente a él.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_25-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora la cadena esta mas clara. El <b>"Input"</b> nos da la <b>"direccion"</b>, luego combinamos la <b>"direccion"</b> con <b>"speed"</b> (rapidez) para obtener <b>"velocity"</b> (velocidad), luego llamamos <b>"move_and_slide()"</b>, y es eso lo que <b>mueve finalmente al personaje</b> <b>verificando colisiones</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, si tu jugador tiene velocity pero aun no se mueve, la pregunta importante es "ya llamaste al metodo move_and_slide()?".' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_25-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'move_and_slide()',
+              paragraphs: [
+                '<b>velocity</b> describe el movimiento, <b>move_and_slide()</b> lo aplica',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: PHYSICS_PROCESS() ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-physics-process',
+      title: '_physics_process()',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot physics process', 'godot physics process conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES PHYSICS_PROCESS() EN GODOT? ::::::::::::::::
+        {
+          title: 'Que significa _physics_process() en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Antes de avanzar con esto, un pequeño recordatorio. El metodo <b>`_process()`</b> se ejecuta <b>una vez por cada frame renderizado del juego</b>, por lo que significa que en 60 FPS esto se ejecuta <b>60 veces por segundo</b>, y asi con cualquier cantidad de FPS configurados en el juego. ' 
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora, las <b>físicas</b> no deberian depender de la cantidad de FPS que tu computador puede renderizar.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_26-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Imagina que tu jugador se esta moviendo hacia la derecha. Con un <b>"CharacterBody2D"</b>, podrias asignar <b>`velocity.x`</b> (velocidad en el eje X) a <b>200</b> por ejemplo y despues llamar al metodo <b>`move_and_slide()`</b>. Ahora el jugador se mueve y Godot verifica con que colisiona, como muros, suelo, etc.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Todo ese movimiento corresponde al <b>sistema de físicas</b>, entonces en vez de actualizarlo cada frame renderizado, Godot le da a las físicas su propia función de actualización, <b>`_physics_process()`</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_26-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El nombre ya nos dice que es lo que hace, <b>"physics"</b> (físicas) y <b>"process"</b> (procesar), que significa que ejecuta lógica relacionada a las <b>físicas</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'A diferencia de `_process()`, <b>`_physics_process()` se ejecuta una cantidad fija de veces</b>. Por defecto, Godot ejecuta <b>60 actualizaciones de física por segundo</b>. ' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_26-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, aún si tu juego se ejecuta a <b>60 FPS</b>, o a <b>144 FPS</b>, o a <b>500 FPS</b>, etc. el movimiento del jugador y las colisiones ocurriran al mismo ritmo que las físicas.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Esa es la diferencia principal. <b>`_process()`</b> sigue cada frame renderizado, mientras que <b>`_physics_process()`</b> sigue un reloj de físicas fijo.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, si estas moviendo un <b>"CharacterBody2D"</b> aplicando gravedad o verificando colisiones, esa logica usualmente pertenece a <b>`_physics_process()`</b>' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_26-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: '_physics_process()',
+              paragraphs: [
+                '<b>= reloj fijo de físicas, 60 ticks / segundo</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: BODY - SHAPE - SPRITE ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-body-shape-sprite',
+      title: 'Body - Shape - Sprite',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot body shape sprite', 'godot body shape sprite conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES BODY - SHAPE - SPRITE EN GODOT? ::::::::::::::::
+        {
+          title: 'Que son Body, Shape y Sprite en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Presionas "derecha" y tu personaje se mueve hacia la derecha, pero no puedes verlo, como es posible? Esto ocurre porque un <b>"Body"</b> y una <b>"Imagen"</b> son dos cosas diferentes.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_27-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'En Godot <b>"CharacterBody2D"</b> es el <b>"Body"</b> (cuerpo) que tu script mueve, pero ese Body no dibuja a tu personaje, necesita un <b>"Sprite"</b> (imagen) para mostrarse.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, añade un <b>"Sprite2D"</b> como hijo de tu <b>"CharacterBody2D"</b> y asignale una imagen. Ahora puedes ver a tu personaje moviendose en la escena. Y cuando el Body se mueve, la imagen lo sigue.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_27-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora existe otra pregunta, esa imagen le dice a Godot cuando el personaje choca contra un muro? No, ese es otro trabajo. Un <b>"CollisionShape2D"</b> le da al <b>"Body"</b> una <b>"Shape"</b> (forma) para usar con las colisiones. Piensa en ello como una <b>linea invisible que rodea al personaje</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_27-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora, que pasaria si quisieras que se movieran las piernas? En vez de mostrar la misma imagen, podemos colocar <b>varias imagenes en secuencia</b> para crear una <b>animación</b>. <b>"AnimatedSprite2D"</b> es el nodo que se puede encargar de eso. Puedes darle frames de animación a tu personaje y hacer que se mueva.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_27-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Mira eso, ahora las piernas de tu personaje se mueven, pero el personaje aun al quedarse en la misma posicion mantiene sus piernas en movimiento. Correr una <b>animación</b> no mueve el "body", solo la imagen.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Tres partes, tres trabajos. El cuerpo (body) mueve al personaje, la forma (shape) maneja las colisiones del personaje, y la imagen (sprite) muestra al personaje.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_27-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Body - Shape - Sprite',
+              paragraphs: [
+                '<b>Body mueve -> Shape colisiones -> Sprite muestra</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: SPRITE SHEET ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-sprite-sheet',
+      title: 'Sprite Sheet',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot sprite sheet', 'godot sprite sheet conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: COMO UN SPRITE SHEET SE CONVIERTE EN UNA ANIMACIÓN? ::::::::::::::::
+        {
+          title: 'Como un Sprite Sheet se convierte en una animación?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Abres la <b>imagen de tu personaje</b> y te encuentras con el mismo personaje varias veces. Cada <b>segmento de imagen</b> captura al personaje en una <b>pose ligeramente distinta</b>. Esos segmentos de imagen son guardados juntos en una unica imagen llamada <b>"Sprite Sheet"</b> (hoja de sprites).' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_28-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Pero como convertimos esa imagen en <b>movimiento</b>?' 
+            },
+            { 
+              type: 'p', 
+              text: 'Primero hay que decirle a Godot <b>"donde empieza y donde termina"</b> cada imagen.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_28-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Imagina colocar una <b>grilla (grid)</b> sobre la imagen. Nuestro ejemplo tiene <b>cuatro columnas y dos filas</b>, por lo que debes hacer que la grilla calce con la cantidad columnas y filas de la imagen.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_28-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Una vez que tengamos una pose en cada celda de la grilla, podemos <b>elegir (en orden)</b> las celdas que crean la <b>animación de descanso (idle)</b>. Luego, puedes llamar la animación "idle" para esos 4 frames.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_28-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Godot guardará esos frames en orden en <b>"SpriteFrames"</b>, incluyendo cualquier otra configuración de la animación, y luego un nodo <b>"AnimatedSprite2D"</b> puede correr esa animación.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_28-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora, con la <b>animación "idle"</b>, puedes setear la <b>velocidad a 4 FPS (frames por segundo)</b>, <b>activar "looping"</b> y luego haz clic en <b>"Start Playback"</b>. Ahora tu personaje se vera moviendose en la escena, esperando a que pase algo.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_28-6.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Si usas un valor mas alto de <b>"framerate" (FPS)</b> ejecuta la misma secuencia, pero <b>mas rápido</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_28-7.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, una unica imagen (sprite sheet) se convierte en una animación cuando seleccionamos las piezas correctas, y las muestra una despues de la otra.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_28-8.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Sprite Sheet',
+              paragraphs: [
+                '<b>grilla -> elegir imagenes -> ordenar -> ejecutar animación</b>',
               ]
             },
           ],
