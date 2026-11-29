@@ -148,9 +148,9 @@ export const godot = {
       keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot nodos', 'godot nodos conceptos'],
       summary: '',
       sections: [
-        // :::::::::::::::: QUE ES UN NODO? ::::::::::::::::
+        // :::::::::::::::: QUE ES UN NODO EN GODOT? ::::::::::::::::
         {
-          title: 'Que es un Nodo?',
+          title: 'Que es un Nodo en Godot?',
           content: [
             { 
               type: 'p', 
@@ -212,9 +212,9 @@ export const godot = {
       keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot escenas', 'godot escenas conceptos'],
       summary: '',
       sections: [
-        // :::::::::::::::: QUE ES UNA ESCENA? ::::::::::::::::
+        // :::::::::::::::: QUE ES UNA ESCENA EN GODOT? ::::::::::::::::
         {
-          title: 'Que es una Escena?',
+          title: 'Que es una Escena en Godot?',
           content: [
             { 
               type: 'p', 
@@ -274,9 +274,9 @@ export const godot = {
       keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot padre', 'godot padre hijos'],
       summary: '',
       sections: [
-        // :::::::::::::::: QUE ES UN PADRE E HIJO? ::::::::::::::::
+        // :::::::::::::::: QUE ES UN PADRE E HIJO EN GODOT? ::::::::::::::::
         {
-          title: 'Que es un nodo Padre y un nodo Hijo?',
+          title: 'Que es un nodo Padre y un nodo Hijo en Godot?',
           content: [
             { 
               type: 'p', 
@@ -332,9 +332,9 @@ export const godot = {
       keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot arbol de escenas', 'godot arbol de escenas conceptos'],
       summary: '',
       sections: [
-        // :::::::::::::::: QUE ES UN ARBOL DE ESCENAS? ::::::::::::::::
+        // :::::::::::::::: QUE ES UN ARBOL DE ESCENAS EN GODOT? ::::::::::::::::
         {
-          title: 'Que es el Árbol de Escenas?',
+          title: 'Que es el Árbol de Escenas en Godot?',
           content: [
             { 
               type: 'p', 
@@ -386,9 +386,9 @@ export const godot = {
       keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot instancias', 'godot instancias conceptos'],
       summary: '',
       sections: [
-        // :::::::::::::::: QUE ES UNA INSTANCIA? ::::::::::::::::
+        // :::::::::::::::: QUE ES UNA INSTANCIA EN GODOT? ::::::::::::::::
         {
-          title: 'Que es una Instancia?',
+          title: 'Que es una Instancia en Godot?',
           content: [
             { 
               type: 'p', 
@@ -2078,6 +2078,507 @@ export const godot = {
               title: 'Sprite Sheet',
               paragraphs: [
                 '<b>grilla -> elegir imagenes -> ordenar -> ejecutar animación</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: TILESET VS TILEMAPLAYER ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-tileset-tilemaplayer',
+      title: 'Tileset y TileMapLayer',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot tileset', 'godot tileset conceptos', 'godot tilemaplayer', 'godot tilemaplayer conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES TILESET Y TILEMAPLAYER EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es Tileset y TileMapLayer en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que quieres construir un pequeño mundo para tu juego. <b>Hierba</b>, un <b>camino</b>, algunos <b>estanques de agua</b>, etc. Si vez de cerca, te das cuenta que usas <b>las mismas piezas una y otra vez</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_29-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora imagina una caja con esas piezas dentro. En Godot esa coleccion se llama <b>"Tileset"</b> (conjunto de tiles), y esto contiene tus <b>"Tiles"</b> (piezas) y sus propiedades.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_29-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora imagina una grilla a un lado de la caja. Elijes "Hierba" y llenas algunas celdas con ella, luego elijes "camino" y creas un camino con ella, etc. Lo notas? son <b>las mismas piezas</b>, pero en una <b>distribución distinta</b>, y esa distribucion es lo que guarda un <b>"TileMapLayer"</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_29-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El <b>"TileMapLayer"</b> recuerda que <b>"Tile"</b> va en cada celda de la grilla.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_29-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Y porque se llama <b>"Layer" (capa)</b>? Eso es porque <b>cada TileMapLayer te da una "capa" (layer)</b> de Tiles para mostrar. Es decir, puedes usar una para el suelo, otra para decoraciones, etc.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Piensa en laminas <b>transparentes apiladas una encima de la otra</b>, donde cada una tiene su propia distribución de Tiles.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_29-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces un "Tileset" es realmente tu caja de piezas, y "TileMapLayer" es donde las colocas. Necesitas ambos.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_29-6.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Tileset y TileMapLayer',
+              paragraphs: [
+                '<b>Tileset = las piezas, TileMapLayer = el mapa de distribucion</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: CAMERA2D ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-camera2d',
+      title: 'Camera2D',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot camera2d', 'godot camera2d conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES CAMERA2D EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es Camera2D en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que el mundo de tu videojuego tiene un <b>mapa grande</b>, pero tu pantalla solo <b>muestra una pequeña parte de el</b>, como mirando a traves de una ventana.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_30-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Si el jugador camina hacia la derecha llega un pun punto en donde este <b>desaparece</b>. Dejó el mundo? No, <b>sólo dejo la parte que puedes ver</b>, la ventana se quedó en el mismo lugar. Entonces, hagamos que la ventana <b>siga al jugador</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora mientras el jugador se mueve, nuevas partes del mapa vienen a tu vista. En Godot, el nodo que controla esta vista se llama <b>"Camera2D"</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_30-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Una forma sencilla de que siga al personaje es agregarlo como <b>nodo hijo</b> del jugador. Cuando el jugador se mueva, <b>la camara se moverá con el</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_30-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Mira eso, el jugador <b>se mantiene en vista en la pantalla</b>, aunque se mueva, y el mapa se mueve con el. Y el borde de la pantalla es simplemente el <b>limite de la camara</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_30-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Camera2D',
+              paragraphs: [
+                '<b>Camera2D = la vista de tu mundo, sigue al jugador como nodo hijo</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: STATE ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-state',
+      title: 'State',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot state', 'godot state conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA STATE EN GODOT? ::::::::::::::::
+        {
+          title: 'Que significa State en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: '<b>"State" (estado)</b> simplemente significa <b>"En que condición se encuentra algo ahora mismo"</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Piensa en un enemigo de tu juego. En algun momento puede estar <b>quieto sin moverse</b>, ese es un <b>estado</b> al que se le suele llamar <b>"idle"</b>. Luego el enemigo ve al jugador y empieza a <b>seguirlo</b>, ese es otro estado al que podemos llamar <b>"chasing"</b>. Luego, se acerca lo suficiente para <b>atacar</b>, por lo que ahora esta en el estado <b>"attacking"</b>. Finalmente, si el enemigo pierde todos sus puntos de vida, entonces entra en el estado <b>"dead"</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Es el mismo enemigo, pero su comportamiento cambia segun su <b>estado (state)</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_31-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces <b>"state" (estado)</b> es la respuesta a una simple pregunta: <b>"Qué esta haciendo este objeto ahora mismo?".</b> Idle? Chasing? Attacking? Dead? Ese es su <b>estado actual</b>.' 
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'State',
+              paragraphs: [
+                '<b>Lo que está haciendo un objeto ahora mismo</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: STATE MACHINE ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-state-machine',
+      title: 'State Machine',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot state machine', 'godot state machine conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA STATE MACHINE EN GODOT? ::::::::::::::::
+        {
+          title: 'Que significa State Machine en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Un <b>"estado" (state)</b> es simplemente <b>lo que esta haciendo ahora mismo algun objeto</b>, como un enemigo.'
+            },
+            { 
+              type: 'p', 
+              text: 'Por ejemplo, un enemigo puede estar <b>"Idle" (quieto)</b>, <b>"Chasing" (siguiendo al jugador)</b>, <b>"Attacking" (atacando al jugador)</b> o <b>"Dead" (muerto)</b>.'
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora imagina cada uno de esos diferentes <b>estados</b> como una caja por separado, y entremedio de esas cajas tienes <b>flechas</b>, las cuales le indican al enemigo <b>cuando puede moverse de un estado a otro</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_32-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, si el enemigo ve al jugador, debemos <b>cambiar su estado</b> de <b>"Idle"</b> a <b>"Chasing"</b>. Si se acerca lo suficiente, debemos <b>cambiar su estado</b> a <b>"Attacking"</b>. Si pierde todos sus puntos de vida, debemos <b>cambiar su estado</b> a <b>"Dead"</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces la <b>"State Machine" (maquina de estados)</b> administra dos cosas: <b>El estado actual del objeto</b> y <b>cuando cambiar de un estado a otro</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Las cajas representan los <b>estados</b>, y las flechas representan las <b>reglas para cambiar entre ellos</b>. Es por eso que se llama <b>"State Machine"</b> (maquina de estados).' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_32-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Un sistema que administra estados y reglas para cambiar entre ellos.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_32-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'State Machine',
+              paragraphs: [
+                '<b>Estados + Reglas = State Machine</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: COLLISION LAYER / MASK ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-collision-layer-mask',
+      title: 'Collision Layer / Mask',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot collision layer', 'godot collision layer conceptos', 'godot collision mask', 'godot collision mask conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA COLLISION LAYER / MASK EN GODOT? ::::::::::::::::
+        {
+          title: 'Que significa Collision Layer / Mask en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que el jugador <b>dispara una bala</b> y en nuestro nivel tenemos al <b>"jugador"</b>, <b>"enemigos"</b>, <b>"muros"</b> y <b>"coleccionables"</b>. Ahora piensa, <b>con qué deberia interactuar la bala?</b>. Probablemente deberia dañar a los enemigos, y quizas tambien deberia dañar los muros, pero no deberia tocar al jugador o a los coleccionables. Entonces, <b>como sabe Godot la diferencia?</b>'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_33-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Primero, debemos separar estos objetos en <b>"Collision Layers"</b> (capas de colisión). El jugador va en la capa <b>"Player Layer"</b>, los enemigos en la capa <b>"Enemy Layer"</b>, los muros en la capa <b>"World Layer"</b> y los coleccionables en la capa <b>"Collectible Layer"</b>.'
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces la <b>"Collision Layer"</b> responde <b>a qué categoría pertenece este objeto</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_33-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Pero aun tenemos otro problema, nuestra bala sabe que el enemigo esta en la capa <b>"Enemy Layer"</b>, pero como sabe la bala que capas deberia verificar? Para eso es que existe la <b>"Collision Mask"</b> (máscara de colisión).' 
+            },
+            { 
+              type: 'p', 
+              text: 'La <b>"Collision Mask"</b> le dice a la bala <b>"Estas son las capas que estoy buscando"</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces para nuestra bala, podemos habilitar "Enemy Layer" y "World Layer" para que la bala pueda interactuar con ellos, pero dejando "Player Layer" y "Collectible Layer" sin habilitar.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_33-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora la bala <b>ve a los enemigos y puede colisionar con ellos</b>, tambien si choca contra un muro puede colisionar con el. Si pasa por un jugador o un coleccionable, estos <b>son ignorados</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces los <b>"Collision Layers"</b> y <b>"Collision Maks"</b> responden dos preguntas distintas. La <b>"Collision Layer"</b> responde a "En que capa (layer) estoy yo?", y la <b>"Collision Mask"</b> responde a "Que capas (layers) estoy verificando?", por eso nesecitamos ambos.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_33-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Collision Layer / Mask',
+              paragraphs: [
+                '<b>collision_layer = donde estoy, collision_mask = que verifico</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: RAYCAST  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-raycast',
+      title: 'Raycast',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot raycast', 'godot raycast conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA RAYCAST EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es un Raycast en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que tienes un enemigo en tu juego y quieres que ataque al jugador, pero <b>sólo si puede ver al jugador</b>. Si el jugador esta parado justo al frente del enemigo, el enemigo atacará, pero si hay un muro entre ellos, no lo atacará.'
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora tenemos un problema, como puede verificar el enemigo lo que tiene en frente de el sin moverse ahi físicamente y sin colisionar con algo? Necesitamos algo para <b>mirar hacia adelante</b>, y eso es justo lo que hace el <b>"Raycast"</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_34-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Echemos un ojo a su nombre. <b>"Ray" (linea/rayo en una dirección)</b> + <b>"Cast" (enviar algo afuera)</b>. Entonces un <b>"Raycast"</b> <b>envia una linea invisible en una dirección</b>, y <b>verifica que es lo primero con lo que choca</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_34-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Imagina que el enemigo envía un <b>"Raycast"</b> hacia el jugador. Si el rayo choca con el jugador primero, entonces el enemigo puede ver al jugador, pero si el rayo choca primero contra una pared, la pared bloquea la vista del enemigo y por lo tanto el enemigo no debería atacar al jugador.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Debido a que un <b>"Raycast"</b> usa <b>detección de colisiones</b>, podemos usar una <b>"Collision Mask"</b> para decidir <b>que es lo que deberia verificar</b>. Por ejemplo, al jugador, muros, quizas enemigos, etc.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_34-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces un <b>"Raycast"</b> responde una pregunta muy útil, <b>"Si envío una línea aqui en esta dirección, que es lo primero con lo que choca?"</b>.' 
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Raycast',
+              paragraphs: [
+                '<b>Envía un rayo -> que es lo primero con lo que choca?</b>',
+                '`$RayCast2D.is_colliding()`',
+                '`$RayCast2D.get_collider()`',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: AREA2D  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-area2d',
+      title: 'Area2D',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot area2d', 'godot area2d conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES UN AREA2D EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es un Area2D en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'En tu juego tienes un enemigo y quieres que empiece a perseguir al jugador <b>cuando el jugador este cerca</b>. Con un <b>"Raycast"</b> podríamos decir qué es en una dirección especifica, pero eso no es lo que queremos en esta situacion, porque el jugador podría aparecer desde la izquierda, arriba, detras, de cualquier lado alrededor del enemigo, por lo que verificar una linea no es suficiente.',
+            },
+            { 
+              type: 'p', 
+              text: 'Necesitamos <b>verificar toda un area alrededor del enemigo</b>, y eso es exactamente para lo que sirve un <b>"Area2D"</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_35-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El nombre nos dice que es lo que hace. Un <b>"Area"</b> en un espacio <b>"2D"</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_35-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Por ejemplo, podemos poner un <b>"Area2D" circular grande</b> alrededor de nuestro enemigo. Ahora imagina que el jugador camina y <b>entra en el circulo</b>, Godot nos dira "El jugador ha entrado al area" y <b>podemos reaccionar a ello</b>.'
+            },
+            { 
+              type: 'p', 
+              text: 'El enemigo puede empezar a <b>"perseguir"</b> al jugador, luego el jugador huye y deja el circulo, entonces Godot nos dirá "El jugador abandono el area", y el enemigo puede volver a su estado <b>"idle"</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_35-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces a diferencia de un <b>"Raycast"</b>, que verifica a lo largo de una linea, un <b>"Area2D"</b> nos permite <b>detectar que entra, sale o se superpone en una región específica</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_35-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Area2D',
+              paragraphs: [
+                '<b>Detecta que entra, sale o se superpone en una región específica</b>',
+                '`body_entered(body)`',
+                '`body_exited(body)`',
               ]
             },
           ],
