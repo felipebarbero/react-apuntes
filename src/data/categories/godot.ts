@@ -53,25 +53,33 @@ export const godot = {
           content: [
             { 
               type: 'p', 
-              text: 'Dentro de este resumen encotrarás secciones con <b>conceptos basicos de Godot</b>. A continuacion menciono cada concepto y una breve descripcion de lo que es.' 
+              text: 'Dentro de este resumen encotrarás secciones con <b>50 conceptos basicos de Godot</b>, los cuales estan enumerados en la tabla siguiente.' 
+            },
+            {
+              type: 'alert',
+              variant: 'info',
+              title: '50 Conceptos básicos de Godot',
+              paragraphs: [
+                'Los conceptos básicos de este resumen se obtuvieron del siguiente <b>video de Youtube</b>: ',
+                '<a href="https://youtu.be/XxajELmE8Q8?si=6rRCyhcLIDUOiGyI" target="_blank">https://youtu.be/XxajELmE8Q8?si=6rRCyhcLIDUOiGyI</a>'
+              ]
             },
             {
               type: 'table',
-              headers: ['Nº', 'Concepto', 'Descripción'],
               rows: [
-                ['1', 'Game Engine', 'Un motor de videojuego es un entorno de software que reúne herramientas y sistemas listos para crear videojuegos sin programarlos desde cero.'],
-                ['2', 'Nodos', 'Un nodo es un bloque de construcción en Godot que puede contener propiedades y métodos. Un nodo puede ser un sprite, un audio, un collider, un script, etc.'],
-                ['3', 'Escenas', 'Una escena es una colección de nodos que se pueden reutilizar en diferentes partes de un juego. Una escena puede ser un nivel, un menú, un HUD, etc.'],
-                ['4', 'Padre e hijo', 'Un nodo padre es un nodo que tiene nodos hijos. Un nodo hijo es un nodo que tiene un nodo padre. Un nodo padre puede tener muchos nodos hijos y un nodo hijo puede tener muchos nodos padres.'],
-                ['5', 'Árbol de escenas', 'Un árbol de escenas es una estructura de nodos que se pueden reutilizar en diferentes partes de un juego. Un árbol de escenas puede tener muchas escenas y una escena puede tener muchos árboles de escenas.'],
-                ['6', 'Instancias', 'Una instancia es una copia de un nodo. Una instancia puede tener sus propias propiedades y métodos. Una instancia puede ser un personaje, un enemigo, un objeto, etc.'],
-                ['7', 'Propiedades', 'Una propiedad es un valor que puede tener un nodo. Una propiedad puede ser un color, un tamaño, una posición, etc.'],
-                ['8', 'Métodos', 'Un método es una acción que puede realizar un nodo. Un método puede ser un movimiento, un salto, un ataque, etc.'],
-                ['9', 'Scripts', 'Un script es un archivo que contiene código que puede ser ejecutado por un nodo. Un script puede ser un script de movimiento, un script de ataque, un script de UI, etc.'],
-                ['10', 'Inspector', 'El inspector es una ventana que permite ver y editar las propiedades de un nodo. El inspector puede ser un inspector de movimiento, un inspector de ataque, un inspector de UI, etc.'],
-                ['11', 'Árbol de nodos', 'Un árbol de nodos es una estructura de nodos que se pueden reutilizar en diferentes partes de un juego. Un árbol de nodos puede tener muchos nodos y un nodo puede tener muchos árboles de nodos.'],
-                ['12', 'Árbol de escenas', 'Un árbol de escenas es una estructura de escenas que se pueden reutilizar en diferentes partes de un juego. Un árbol de escenas puede tener muchas escenas y una escena puede tener muchos árboles de escenas.'],
-                ['13', 'Árbol de nodos', 'Un árbol de nodos es una estructura de nodos que se pueden reutilizar en diferentes partes de un juego. Un árbol de nodos puede tener muchos nodos y un nodo puede tener muchos árboles de nodos.'],
+                ['1. <b>Game Engine</b>', '2. <b>Nodos</b>', '3. <b>Escenas</b>', '4. <b>Padre e Hijo</b>'],
+                ['5. <b>Árbol de Escenas</b>', '6. <b>Instancias</b>', '7. <b>Composición</b>', '8. <b>Inspector</b>'],
+                ['9. <b>Propiedades y Métodos</b>', '10. <b>Scripts</b>', '11. <b>_process()</b>', '12. <b>Delta</b>'],
+                ['13. <b>_ready()</b>', '14. <b>get_node()</b>', '15. <b>Leer Errores</b>', '16. <b>@export</b>'],
+                ['17. <b>Señales</b>', '18. <b>PhysicsBody2D</b>', '19. <b>CollisionShape2D</b>', '20. <b>Vector2</b>'],
+                ['21. <b>Posicion Local y Global</b>', '22. <b>Velocity</b>', '23. <b>Normalize</b>', '24. <b>Input Actions</b>'],
+                ['25. <b>move_and_slide()</b>', '26. <b>_physics_process()</b>', '27. <b>Body, Shape y Sprite</b>', '28. <b>Sprite Sheet</b>'],
+                ['29. <b>TileSet y TileMapLayer</b>', '30. <b>Camera2D</b>', '31. <b>State</b>', '32. <b>State Machine</b>'],
+                ['33. <b>Collision Layer / Mask</b>', '34. <b>Raycast</b>', '35. <b>Area2D</b>', '36. <b>HurtBox y HitBox</b>'],
+                ['37. <b>Timer</b>', '38. <b>Recurso</b>', '39. <b>Packed Scene</b>', '40. <b>Spawner</b>'],
+                ['41. <b>Preload vs Load</b>', '', '', ''],
+                ['', '', '', ''],
+                ['', '', '', ''],
               ],
             },
           ],
@@ -2579,6 +2587,597 @@ export const godot = {
                 '<b>Detecta que entra, sale o se superpone en una región específica</b>',
                 '`body_entered(body)`',
                 '`body_exited(body)`',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: HURTBOX Y HITBOX  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-hurtbox-hitbox',
+      title: 'HurtBox y HitBox',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot hurtbox', 'godot hurtbox conceptos', 'godot hitbox', 'godot hitbox conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES UN HURTBOX Y UN HITBOX EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es un HurtBox y un HitBox en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que tu jugador blande su espada contra un enemigo, ahora tenemos una pregunta, <b>"qué parte de la espada deberia hacer daño al enemigo?"</b>. No queremos que el jugador completo haga daño al enemigo, solo el <b>área cubierta por la espada durante el ataque</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, creamos un area especial para eso, la cual es llamada <b>"HitBox"</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_36-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Su nombre nos dice lo que hace. <b>"Hit" (golpe) + "Box" (caja) = "HitBox" (el area que golpea/hace daño)</b>.'
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora tenemos otro problema, que parte del enemigo puede ser golpeada? Quizas no queremos que toda la escena del enemigo cuente para esto, por lo que el enemigo recibe otra área para esto, y esa área es llamada <b>"HurtBox"</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_36-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Nuevamente, su nombre nos dice que es lo que hace. <b>"Hurt" (daño) + "Box" (caja) = "HurtBox" (el area que recibe daño)</b>.'
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora el sistema se vuelve mas simple. El jugador blande su espada, su <b>"HitBox" se superpone con la "HurtBox"</b> del enemigo, y eso significa que el ataque <b>"conectó"</b>, por lo que podemos aplicar <b>daño al enemigo</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_36-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces estas dos "cajas" tienen trabajos distintos. <b>"HitBox" es el area que golpea/hace daño</b>, y <b>"HurtBox" es el area que recibe daño</b>.' 
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_36-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Nota lo que hicimos aqui. No hicimos que todo el jugador o todo el enemigo hicieran todo, solamente <b>añadimos pequeñas piezas con trabajos especificos</b>. Esto es un buen ejemplo de <b>"composición"</b>.' 
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'HitBox y HurtBox',
+              paragraphs: [
+                '<b>Hitbox - Donde puedo golpear</b>',
+                '<b>Hurtbox - Donde puedo ser golpeado</b>',
+                '`Hitbox.area_entered`',
+                '`-> hurtbox.take_damage(10)`',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: TIMER  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-timer',
+      title: 'Timer',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot timer', 'godot timer conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES UN TIMER EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es un Timer en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que el enemigo puede atacar al jugador. El jugador se acerca y el enemigo ataca, pero tenemos un problema, si verifica el jugador en cada frame, el enemigo podría atacar durante todo el tiempo que el jugador se encuentre en su rango de ataque, decenas de veces por segundo. Eso obviamente no es lo que queremos.',
+            },
+            { 
+              type: 'p', 
+              text: 'Necesitamos decir "Despues de que ataques, <b>espera un segundo</b> antes de atacar de nuevo", y eso es exactamente para lo que sirve un <b>"Timer"</b>.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_37-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El nombre es muy directo. <b>"Timer" (temporizador)</b>, lo cual significa que es algo que mide un <b>periodo de tiempo transcurrido</b>.'
+            },
+            { 
+              type: 'p', 
+              text: 'Por ejemplo, podemos setear un <b>"Timer"</b> en <b>2 segundos</b>. Cuando el enemigo ataque <b>empezamos el Timer</b>. Mientras Timer este andando el enemigo <b>no puede atacar de nuevo</b>. Luego, cuando el Timer <b>llegue a cero</b>, Godot envia una <b>señal de "timeout()"</b> y ahora el enemigo puede volver a atacar, porque podemos capturar esa señal. '
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_37-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces todo el sistema se convierte en: <b>"Atacar", "Empezar el Timer", "Esperar", "Timeout", "Atacar de nuevo"</b>.'
+            },
+            { 
+              type: 'p', 
+              text: 'Nota como varios conceptos se conectan aqui. El <b>"Timer"</b> maneja la espera, el <b>"Timeout"</b> es una señal, y el <b>"Enemigo"</b> reacciona cuando esa señal es enviada'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_37-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Es por esto que un <b>"Timer"</b> es útil, te permite <b>hacer que algo ocurra despues de un valor especifico de tiempo</b>.' 
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Timer',
+              paragraphs: [
+                '<b>Hace algo luego de un periodo de tiempo</b>',
+                '`$Timer.start()`',
+                '`timeout -> _on_timer_timeout()`',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: RECURSO  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-recurso',
+      title: 'Recurso',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot recurso', 'godot recurso conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES UN RECURSO EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es un Recurso en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Piensa en una <b>"espada"</b> en tu juego. La espada necesita algo de información, como su <b>daño</b>, su <b>precio</b>, su <b>icono</b>, su <b>rareza</b>, y su <b>velocidad de ataque</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_38-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora imagina que tienes <b>20 espadas diferentes</b>. Podrías guardar toda esa informacion directamente dentro de cada escena de espada, pero entonces tu información se podría mezclar con la información del objeto mismo. En vez de eso, Godot te permite colocar tu información en un <b>"Recurso"</b> (resource)'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_38-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Por ejemplo, un recurso de espada podría decir <b>"daño: 25"</b>, <b>"Rareza: rara"</b>, <b>"Precio: 100"</b>, etc, y ahora tu escena de espada puede simplemente utilizar ese <b>recurso</b>. Y ese mismo recurso puede tambien ser usado por tu inventario, tienda, ui, o cualquier otra cosa que necesite información acerca de esa espada.'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_38-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Es por esto que se llama "Recurso". Es información que otras partes de tu juego pueden utilizar.'
+            },
+            { 
+              type: 'p', 
+              text: 'Un nodo usualmente representa algo dentro de tu arbol de escenas, pero un recurso usualmente representa la información que esas cosas necesitan'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_38-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Recursos',
+              paragraphs: [
+                '<b>Nodo = cosa</b>',
+                '<b>Recurso = información</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: PACKED SCENE  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-packed-scene',
+      title: 'Packed Scene',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot packed scene', 'godot packed scene conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES UNA PACKED SCENE EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es una Packed Scene en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que creamos una escena de un enemigo. Tiene todos los nodos que crean al enemigo, como su sprite, collision, script, etc. Todo esta guardado dentro de esa escena. Ahora imagina que queremos crear un nuevo enemigo <b>mientras el juego esta andando</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_39-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Tenemos un problema, la escena que tenemos en nuestro proyecto aun no es un enemigo viviendo en nuestro arbol de escenas, es la <b>descripcion guardada</b> de <b>cómo deberia ser construido el enemigo</b>. En Godot, esa escena guardada es representada como una <b>"PackedScene"</b> (escena guardada).',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_39-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Y el nombre tiene sentido. <b>"Packed"</b> (empaquetado) + <b>"Scene"</b> (escena) = <b>"PackedScene"</b> (escena empaquetada). ',
+            },
+            { 
+              type: 'p', 
+              text: 'Toda la información para construir la escena esta "empaquetada" junta, los nodos, sus propiedades, su jerarquía, todo lo necesario para recrearlas en el futuro.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_39-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces podemos tener `@export var enemy_scene: PackedScene` y ahora <b>"enemy_scene"</b> contiene esa descripción empaquetada, pero aun no tenemos un enemigo real en nuestro juego, para que eso pase debemos llamar a `enemy_scene.instantiate()`',
+            },
+            { 
+              type: 'p', 
+              text: 'Recuerda que una <b>"instancia"</b> es un objeto particular creado a partir de la misma escena. Entonces, <b>"instanciate()"</b> significa "crear una nueva instancia de esta escena empaquetada".'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_39-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora tenemos un enemigo real <b>"creado a partir de esa escena"</b>, y si llamamos <b>"instantiate()"</b> nuevamente, Godot creará una segunda <b>"instancia"</b> del mismo enemigo. Misma <b>"PackedScene"</b>, <b>diferentes instancias</b>, y cada instancia puede vivir <b>su propia vida</b> en el juego.'
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces "PackedScene" significa "la escena empaquetada y lista para ser usada", y "instantiate()" significa "crear una nueva instancia de esa escena empaquetada".'
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_39-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Packed Scene + instantiate()',
+              paragraphs: [
+                '`@export var enemy_scene: PackedScene`',
+                '`var enemy = enemy_scene.instantiate()`',
+                '`add_child(enemy)`',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: SPAWNER  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-spawner',
+      title: 'Spawner',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot spawner', 'godot spawner conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES UN SPAWNER EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es un Spawner en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que tienes un juego de supervivencia. Los enemigos <b>deberian seguir apareciendo continuamente</b>. Podrías colocar 50 enemigos en el nivel a mano, pero entonces cada enemigo existiría desde el inicio. Y si quisieras que el juego los creara sólo cuando sean necesarios? Por ejemplo, un enemigo cada tres segundos, etc. Ahi es cuando un <b>"Spawner"</b> es útil.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_40-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'La palabra <b>"Spawn"</b> significa <b>"hacer aparecer algo"</b> en el mundo del juego, y un <b>"Spawner"</b> es simplemente algo responsable de hacer eso.',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces podriamos tener un <b>"Timer"</b>, para que cada algunos segundos se <b>envie una señal de timeout</b>, el <b>"Spawner"</b> recibe la señal, toma nuestra escena de enemigo, crea una nueva instancia del enemigo, y lo agrega a nuestro arbol de escenas.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_40-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Varios otros conceptos que ya conocíamos ahora funcionan juntos. La "escena" es el plano, la "instancia" es el enemigo real, el "timer" decide el cuando, la "señal" nos indica cuando se acaba el tiempo, y el "spawner" crea el nuevo enemigo.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_40-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Spawner',
+              paragraphs: [
+                '<b>Agrega nuevos objetos al mundo del juego</b>',
+                'timeout -> enemy_scene.instantiate()`',
+                '`add_child(enemy)`',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: PRELOAD VS LOAD  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-preload-vs-load',
+      title: 'Preload vs Load',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot preload', 'godot load', 'godot preload vs load'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: CUALES ES LA DIFERENCIA ENTRE PRELOAD Y LOAD EN GODOT? ::::::::::::::::
+        {
+          title: 'Cual es la diferencia entre Preload y Load en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que tenemos una escena de un enemigo guardada en algun lugar en nuestro proyecto. Ya sabemos que esta escena esta guardada como una <b>"PackedScene"</b> (escena guardada). Pero antes de que nuestro código pueda usarla, Godot necesita <b>cargarla</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_41-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Tenemos dos formas comunes de cargar una escena. La primera es <b>preload()</b> (cargar antes). si escribes `var enemy_scene = preload(...)` Godot <b>cargará ese recurso cuando es script se esté preparando</b>. Luego cuando nuestro Spawner necesite un enemigo, la <b>"PackedScene"</b> ya estara ahí, por lo que podemos llamar a `enemy_scene.instantiate()`',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_41-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Pero otras veces no vamos a querer cargar algo de antemano, ya que quizas solo necesitamos ese recurso luego, cuando algo muy especifico ocurra en el juego. Entonces, podemos usar <b>load()</b> (cargar), lo cual ocurre cuando llegamos a esa línea de código',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_41-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'entonces la diferencia esta principalmente en <b>cuando</b> el recurso es <b>cargado</b>. "<b>preload()</b>" significa "Sé que necesitare este recurso, preparalo de antemano", en cambio "<b>load()</b>" significa "carga esto ahora porque lo necesito ahora mismo"',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_41-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Hay una diferencia importante mas. Con <b>"preload()"</b> el path (ruta) <b>debe ser conocida de antemano</b>, pero <b>"load()"</b> puede usar un path que nosotros decidamos <b>mientras el juego esta corriendo</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_41-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Preload vs Load',
+              paragraphs: [
+                '<b>preload()</b> = "Cuando el script esta preparado"',
+                '<b>load()</b> = "Cuando se ejecute esta linea"',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: GROUP  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-group',
+      title: 'Group',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot group', 'godot group conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA GROUP EN GODOT? ::::::::::::::::
+        {
+          title: 'Que significa Group en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que tienes 50 enemigos en tu nivel. Los enemigos son distintos, las escenas son distintas, las posiciones son distintas, etc. pero <b>todos tienen algo en común</b>, son <b>"enemigos"</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, en lugar de tratar con ellos de forma separada, puedes colocarlos en un <b>"grupo"</b> llamado "enemigos". Ahora el nombre empieza a tener sentido. Un "grupo" es simplemente una forma de decir "estos nodos pertenecen a la misma categoría"',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_42-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Por ejemplo, puedes tener grupos como "enemigos", "coleccionables", "interactuables", "dañables", etc.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_42-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Y una vez que los nodos pertenecen <b>al mismo grupo</b>, puedes <b>encontrarlos</b> o <b>enviar algo</b> a <b>todos ellos como grupo</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces el <b>"grupo"</b> no cambia lo que el nodo es, solamente te da una <b>forma de organizar nodos que tienen algo en comun</b>',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_42-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Nodos distintos conectados por una misma categoría compartida.',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Group',
+              paragraphs: [
+                '<b>Agrupa una vez, llamalos a todos</b>',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: SCENE GROUPS VS GLOBAL GROUPS  ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-scene-groups-vs-global-groups',
+      title: 'Scene Groups vs Global Groups',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot scene groups', 'godot global groups', 'godot scene groups vs global groups'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA SCENE GROUPS VS GLOBAL GROUPS EN GODOT? ::::::::::::::::
+        {
+          title: 'Que son Scene Groups y Global Groups en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Primero recordemos qué es un <b>grupo</b>. Un <b>grupo</b> es basicamente una <b>"etiqueta"</b> que añades a los nodos, por ejemplo "enemigos".',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora imagina que tu juego tiene tres niveles diferentes, un "bosque", una "mazmorra" y un "castillo". Los tres niveles contienen <b>enemigos</b>, y en cada nivel quieres que esos <b>enemigos</b> pertenezcan al mismo <b>grupo "enemigos"</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Si creas ese grupo solo dentro de una de esas escenas, Godot la tratará como un <b>"scene group"</b> (grupo de escena). Puedes ver los grupos que estan siendo usados por nodos en la escena que estas trabajando actualmente. ',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_43-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora imagina que creas un nuevo nivel, quizas un <b>desierto</b>, en donde aún no hay enemigos, por lo que aún no hay un <b>"scene group"</b> ahí, pero ya sabes que los <b>enemigos</b> son algo que usaras durante todo el juego, por lo que es ahí donde los <b>"global groups"</b> son útiles.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_43-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: '',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces el <b>"grupo"</b> no cambia lo que el nodo es, solamente te da una <b>forma de organizar nodos que tienen algo en comun</b>',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_42-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Nodos distintos conectados por una misma categoría compartida.',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Group',
+              paragraphs: [
+                '<b>Agrupa una vez, llamalos a todos</b>',
               ]
             },
           ],

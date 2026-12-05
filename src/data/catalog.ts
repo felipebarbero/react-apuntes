@@ -57,7 +57,7 @@
 // al tamaño chico. El clic en la foto ya grande la abre a tamaño real.
 // Sin compact, el clic abre la foto directo.
 // El clic abre la foto a su tamaño, sin pasar el ancho de la ventana.
-// El bloque de código usa los mismos lenguajes que uno suelto: html, css, terminal, jsx, etc.
+// El bloque de código usa los mismos lenguajes que uno suelto: html, css, tex, terminal, jsx, etc.
 //
 // Sin `content`, estos campos siguen funcionando, pero siempre en este orden:
 // párrafos, viñetas, avisos, imágenes, nota y al final el código.
@@ -90,6 +90,8 @@ import { typescript } from './categories/typescript.ts';
 import { tailwind } from './categories/tailwind.ts';
 import { nextjs } from './categories/nextjs.ts';
 import { nodejs } from './categories/nodejs.ts';
+
+import { latex } from './categories/latex.ts';
 
 import { godot } from './categories/godot.ts';
 
@@ -172,6 +174,11 @@ export const catalog = [
     id: 'tecnologia',
     title: 'Desarrollo',
     categories: [react, typescript, tailwind, nextjs, nodejs],
+  },
+  {
+    id: 'documentacion',
+    title: 'Documentación',
+    categories: [latex],
   },
   {
     id: 'game-dev',

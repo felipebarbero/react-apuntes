@@ -6,6 +6,7 @@ import bash from 'react-syntax-highlighter/dist/esm/languages/prism/bash';
 import css from 'react-syntax-highlighter/dist/esm/languages/prism/css';
 import javascript from 'react-syntax-highlighter/dist/esm/languages/prism/javascript';
 import json from 'react-syntax-highlighter/dist/esm/languages/prism/json';
+import latex from 'react-syntax-highlighter/dist/esm/languages/prism/latex';
 import jsx from 'react-syntax-highlighter/dist/esm/languages/prism/jsx';
 import markdown from 'react-syntax-highlighter/dist/esm/languages/prism/markdown';
 import markup from 'react-syntax-highlighter/dist/esm/languages/prism/markup';
@@ -53,6 +54,7 @@ SyntaxHighlighter.registerLanguage('html', markup);
 SyntaxHighlighter.registerLanguage('css', css);
 SyntaxHighlighter.registerLanguage('json', json);
 SyntaxHighlighter.registerLanguage('bash', bash);
+SyntaxHighlighter.registerLanguage('tex', latex);
 
 // Nombre visible en la cabecera del bloque. Si el lenguaje no está, se muestra tal cual viene.
 const LABELS = {
@@ -67,6 +69,8 @@ const LABELS = {
   markup: 'HTML',
   json: 'JSON',
   bash: 'Shell',
+  tex: 'LaTeX',
+  latex: 'LaTeX',
   terminal: 'Terminal',
   text: 'Texto',
 };
