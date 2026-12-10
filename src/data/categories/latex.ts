@@ -964,6 +964,837 @@ export const latex = {
       ],
     },
     // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: LISTAS ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'latex-listas',
+      title: 'Listas',
+      keywords: ['LaTeX', 'latex', 'listas', 'listas latex', 'listas latex latex'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: LISTAS ::::::::::::::::
+        {
+          title: 'Listas',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Existen tres tipos de <b>listas</b>, <b>no ordenadas</b>, <b>ordenadas</b> y <b>descriptivas</b> (en lugar de marcas o números los items de la lista están encabezados por texto), que se crean con los siguientes entornos:' 
+            },
+            {
+              type: 'ul',
+              items: [
+                '`itemize`: Crea un lista sin numerar.',
+                '`enumerate`: Crea una lista enumerada.',
+                '`description`: Crea una lista de tipo descripción.',
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Dentro de estos entornos, cada elemento de la lista debe empezar en una línea nueva con el comando `\\item`. En el caso de las listas descriptivas, hay que proporcionar el texto del item de la lista como un argumento obligatorio.'
+            },
+            {
+              type: 'p',
+              text: 'Ejemplo de <b>lista no ordenada</b>:'
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de lista no ordenada:
+                    \\begin{itemize}
+                    \\item Este es un item.
+                    \\item Este es otro item.
+                    \\item Y otro item más.
+                    \\end{itemize}
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_listas_01.png',
+                  alt: 'Listas',
+                }],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Ejemplo de <b>lista ordenada</b>:'
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de lista ordenada:
+                    \\begin{enumerate}
+                    \\item Primer item.
+                    \\item Segundo item.
+                    \\item Tercer item.
+                    \\end{enumerate}
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_listas_02.png',
+                  alt: 'Listas',
+                }],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Ejemplo de <b>lista descriptiva</b>:'
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de lista descriptiva:
+                    \\begin{description}
+                    \\item{\textbf{latex}} Genera documentos en formato dvi.
+                    \\item{\textbf{pdflatex}} Genera documentos en formato pdf.
+                    \\item{\textbf{xelatex}} Genera documentos en formato pdf que admiten
+                    \\codificación Unicode.
+                    \\end{description}
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_listas_03.png',
+                  alt: 'Listas',
+                }],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Se pueden crear sublistas anidando unos entornos dentro de otros.'
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de listas anidadas:
+                    \\begin{enumerate}
+                    \\item Primer item.
+                      \\begin{enumerate}
+                      \\item Primer subitem.
+                      \\item Segundo subitem.
+                      \\end{enumerate}
+                    \\item Segundo item.
+                      \\begin{itemize}
+                      \\item Un item.
+                      \\item Otro item.
+                      \\end{itemize}
+                    \\end{enumerate}
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_listas_04.png',
+                  alt: 'Listas',
+                }],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'La indentación en el código fuente del ejemplo anterior no es obligatoria pero ayuda a ver mejor la estructura de anidamiento de entornos.'
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: TABLAS ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'latex-tablas',
+      title: 'Tablas',
+      keywords: ['LaTeX', 'latex', 'tablas', 'tablas latex', 'tablas latex latex'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: TABLAS ::::::::::::::::
+        {
+          title: 'Tablas',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Las <b>tablas</b> son uno de los elementos más complejos de LaTeX, ya que, aunque es fácil crear una tabla sencilla, aplicarles un formato más avanzado con justificación de columnas, fusión de columnas o filas, márgenes de columnas, líneas de división, etc. suele ser bastante más difícil, aunque algunos entornos de edición facilitan la tarea.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Existen multitud de paquetes para personalizar las tablas pero en esta sección solo veremos lo más básico.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Para crear una tabla se utiliza el entorno <b>tabular</b>. Este entorno tiene como argumento obligatorio el <b>número de columnas</b> de la tabla y su <b>justificación</b>, que se indica con una letra: <b>l izquierda</b>, <b>r derecha</b> y <b>c centrada</b>, (por ejemplo <b>lcr</b> indica tres columnas, la primera justificada a la izquierda, la segunda centrada y la tercera justificada a la derecha).' 
+            },
+            {
+              type: 'p',
+              text: 'A continuación se introduce el contenido de la tabla, separando las filas con el comando de cambio de línea `\\\\` y dentro de cada línea separando las celdas con el comando `&`.'
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    % Tabla con tres columnas, justificadas a la izquierda, centrada y derecha.
+                    \\begin{tabular}{lcr}
+                    Nombre & Ciudad & Edad \\\\
+                    María & Valencia & 22 \\\\
+                    Juan & Madrid & 50 \\\\
+                    Carmen & Barcelona & 35 \\\\
+                    \\end{tabular}
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_tablas_01.png',
+                  alt: 'Tablas',
+                }],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Para añadir líneas de división entre columnas, se introduce el carácter de barra vertical `|` entre las letras que definen la justificación de las columnas en el argumento obligatorio del entorno <b>tabular</b>.'
+            },
+            {
+              type: 'p',
+              text: 'Mientras que para añadir líneas de división entre filas, se utiliza el comando `\\hline` al principio de cada línea. Se insertarán tantas líneas divisorias como veces se introduzca el comando `\\hline`.'
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    % Tabla con líneas divisorias de filas y columnas.
+                    \\begin{tabular}{|l|c|r|}
+                    \\hline
+                    Nombre & Ciudad & Edad \\\\
+                    \\hline
+                    \\hline
+                    María & Valencia & 22 \\\\
+                    \\hline
+                    Juan & Madrid & 50 \\\\
+                    \\hline
+                    Carmen & Barcelona & 35 \\\\
+                    \\hline
+                    \\end{tabular}
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_tablas_02.png',
+                  alt: 'Tablas',
+                }],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'El comando `\multicolumn{num}{col}{texto}` permite crear celdas que se extienden a lo largo de varias columnas, donde <b>num</b> es el número de columnas a ocupar, col es el carácter que define la justificación de la celda (<b>l</b>, <b>r</b> o <b>c</b>), y <b>texto</b> es el contenido de la celda.'
+            },
+            {
+              type: 'p',
+              text: 'También es posible utilizar el comando `\\cline{n-m}` para dibujar líneas horizontales divisorias que no abarquen toda la fila, sino desde la columna <b>n</b> hasta la <b>m</b>.'
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    \\begin{tabular}{lrrcrr}
+                    \\hline
+                    & \\multicolumn{2}{c}{Enero} & & \\multicolumn{2}{c}{Febrero}\\\\
+                    \\cline{2-3}\\cline{5-6}
+                    Ciudad & Ingresos & Gastos & & Ingresos & Gastos\\\\
+                    \\hline
+                    Madrid & 2500 & 1750 & & 2600 & 1800\\\\
+                    Barcelona & 2250 & 1500 & & 2400 & 1650\\\\
+                    \\hline
+                    \\end{tabular}
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_tablas_03.png',
+                  alt: 'Tablas',
+                }],
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: IMÁGENES ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'latex-imagenes',
+      title: 'Imágenes',
+      keywords: ['LaTeX', 'latex', 'imagenes', 'imagenes latex', 'imagenes latex latex'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: IMÁGENES ::::::::::::::::
+        {
+          title: 'Imágenes',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Para incluir una imagen o figura en un documento, además de disponer de la imagen del fichero en un formato gráfico adecuado, es necesario cargar en el preámbulo el paquete <b>graphicx</b>.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Este paquete permite gestionar imágenes en los formatos gráficos <b>jpg</b>, <b>png</b>, <b>tiff</b>, <b>eps</b> y <b>pdf</b> (los tres primeros son formatos de mapas de bits y los dos últimos vectoriales).' 
+            },
+            { 
+              type: 'p', 
+              text: 'Una vez cargado el paquete, para insertar una imagen en el documento basta con utilizar el comando `\\includegraphics[opciones]{fichero}`.' 
+            },
+            {
+              type: 'p',
+              text: 'Este comando tiene como argumento obligatorio es el nombre del fichero con la imagen (incluyendo la ruta en el sistema de ficheros local) y los siguientes argumentos opcionales para modificar el aspecto de la imagen:'
+            },
+            {
+              type: 'ul',
+              items: [
+                '<b>height</b>: Indica la altura de la imagen. Escala la imagen hasta esa altura.',
+                '<b>width</b>: Indica la anchura de la imagen. Escala la imagen hasta esa anchura.',
+                '<b>scale</b>: Factor de escalado de la imagen de 0 a 1.',
+                '<b>angle</b>: Ángulo de rotación de la imagen. Rota la imagen en el sentido de las agujas del reloj los grados indicados.',
+              ]
+            },
+            { 
+              type: 'code', 
+              ...code('tex', [
+                `
+                % PREÁMBULO
+                \\usepackage{graphicx}
+                % CUERPO
+                \\begin{document}
+                Ejemplo de imagen en línea
+                \\includegraphics{img/logo-aprendeconalf.png},
+                escalada
+                \\includegraphics[height=1cm]{img/logo-aprendeconalf.png},
+                y rotada
+                \\includegraphics[angle=90]{img/logo-aprendeconalf.png}
+                Ejemplo de imagen centrada:
+                \\begin{center}
+                \\includegraphics{img/logo-aprendeconalf.png}
+                \\end{center}
+                \\end{document}
+                `
+              ])
+            },
+            {
+              type: 'image',
+              src: '/imagenes/latex/latex_imagenes_01.png',
+              alt: 'Imágenes',
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: FORMULAS MATEMÁTICAS ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'latex-formulas-matematicas',
+      title: 'Formulas matemáticas',
+      keywords: ['LaTeX', 'latex', 'formulas matematicas', 'formulas matematicas latex', 'formulas matematicas latex latex'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: FORMULAS MATEMÁTICAS ::::::::::::::::
+        {
+          title: 'Formulas matemáticas',
+          content: [
+            { 
+              type: 'p', 
+              text: 'La escritura de <b>fórmulas matemáticas</b> es uno de los puntos fuertes de <b>LaTeX</b>, y es por ello que se utiliza tanto para la creación de documentos científicos o técnicos con contenido matemático.' 
+            },
+            { 
+              type: 'p', 
+              text: 'Para escribir una fórmula es necesario cambiar al modo matemático. Existen distintas formas de activar el modo matemático:' 
+            },
+            {
+              type: 'ul',
+              items: [
+                '`$`: Activa el modo matemático en linea, es decir, las fórmulas aparecerán en la misma linea que el texto que las rodea. Para desactivar este modo hay que volver a escribir <b>$</b>.',
+                '`$$`: Activa el modo matemático display (desplegado), de manera que las fórmulas aparecen en una línea aparte.',
+                'El entorno <b>equation</b> también activa el modo matemático display pero además asigna un número a la ecuación, para poder referenciarla en otras partes del documento.',
+              ]
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de fórmula en linea $ x+y=0 $.
+                    Ejemplo de fórmula desplegada
+                    $$
+                    x+y=0
+                    $$
+                    Ejemplo de fórmula con el entorno \\texttt{equation}
+                    \\begin{equation}
+                    x+y=0
+                    \\end{equation}
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_formulas_01.png',
+                  alt: 'Formulas matemáticas',
+                }],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - LETRAS GRIEGAS ::::::::::::::::
+        {
+          title: 'Símbolos - Letras griegas',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Para escribir letras griegas se utilizan los siguientes comandos:' 
+            },
+            { 
+              type: 'p', 
+              text: '<b>Minúsculas</b>' 
+            },
+            {
+              type: 'table',
+              rows: [
+                ['`\\alpha` 𝛼', '`\\theta` 𝜃', '`\\omicron` 𝑜', '`\\tau` 𝜏'],
+                ['`\\beta` 𝛽', '`\\vartheta` 𝜗', '`\\pi` 𝜋', '`\\upsilon` 𝜐'],
+                ['`\\gamma` 𝛾', '`\\iota` 𝜄', '`\\varpi` 𝜛', '`\\phi` 𝜙'],
+                ['`\\delta` 𝛿', '`\\kappa` 𝜅', '`\\rho` 𝜌', '`\\varphi` 𝜚'],
+                ['`\\epsilon` 𝜀', '`\\lambda` 𝜆', '`\\varrho` 𝜚', '`\\chi` 𝜒'],
+                ['`\\zeta` 𝜁', '`\\mu` 𝜇', '`\\sigma` 𝜎', '`\\psi` 𝜓'],
+                ['`\\eta` 𝜂', '`\\nu` 𝜈', '`\\varsigma` 𝜏', '`\\omega` 𝜔'],
+                ['`\\varepsilon` 𝜀', '`\\xi` 𝜉', '', ''],
+              ]
+            },
+            { 
+              type: 'p', 
+              text: '<b>Mayúsculas</b>' 
+            },
+            {
+              type: 'table',
+              rows: [
+                ['`\\Gamma` 𝚪', '`\\Theta` 𝚯', '`\\Omega` 𝚺', '`\\Upsilon` 𝚯'],
+                ['`\\Delta` 𝚫', '`\\Lambda` 𝚲', '`\\Pi` 𝚷', '`\\Phi` 𝚽'],
+                ['`\\Epsilon` 𝚼', '`\\Xi` 𝚿', '`\\Psi` 𝚽', '`\\Chi` 𝚽'],
+                ['`\\Zeta` 𝚽', '`\\Mu` 𝚾', '`\\Sigma` 𝚿', '`\\Psi` 𝚽'],
+                ['`\\Eta` 𝚽', '`\\Nu` 𝚾', '`\\Tau` 𝚿', '`\\Omega` 𝚺'],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - LETRAS GRIEGAS ::::::::::::::::
+        {
+          title: 'Símbolos - Operadores aritméticos',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`+` +', '`-` −', '`\div` ÷', '`\\times` ×', '`\\cdot` ⋅', '`/` /', '`\\sqrt{...}` √', '`\\pm` ±'],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - LETRAS GRIEGAS ::::::::::::::::
+        {
+          title: 'Símbolos - Relaciones',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`=` =', '`\\neq` ≠', '`<` <', '`\\leq` ≤', '`>` >', '`\\geq` ≥', '`\\approx` ≈', '`\\sim` ∼'],
+                ['`\\equiv` ≡', '`\\in` ∈', '`\\not\\in` ∉', '`\\subset` ⊂', '`\\not\\subset` ⊄', '`\\subseteq` ⊆', '`\\supseteq` ⊇', '`\\subsetneq` ⊊'],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - OPERADORES BINARIOS ::::::::::::::::
+        {
+          title: 'Símbolos - Operadores binarios',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`\\cup` ∪', '`\\cap` ∩', '`\\setminus` \∖', '`\\circ` ∘'],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - LÓGICA ::::::::::::::::
+        {
+          title: 'Símbolos - Lógica',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`\\exists` ∃', '`\\forall` ∀', '`\\nexists` ∄', '`\\neg` ¬', '`\\lor` ∨', '`\\land` ∧'],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - CONJUNTOS ::::::::::::::::
+        {
+          title: 'Símbolos - Conjuntos',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`\\emptyset` ∅', '`\\mathbb{N}` ℕ', '`\\mathbb{Z}` ℤ', '`\\mathbb{Q}` ℚ', '`\\mathbb{R}` ℝ', '`\\mathbb{C}` ℂ'],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - FLECHAS ::::::::::::::::
+        {
+          title: 'Símbolos - Flechas',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`\\rightarrow` →', '`\\Rightarrow` ⇒', '`\\longrightarrow` ⟶', '`\\Longrightarrow` ⟹'],
+                ['`\\leftarrow` ←', '`\\Leftarrow` ⇐', '`\\longleftarrow` ⟵', '`\\Longleftarrow` ⟸'],
+                ['`\\leftrightarrow` ↔', '`\\Leftrightarrow` ⇔', '`\\longleftrightarrow` ⟷', '`\\Longleftrightarrow` ⟺'],
+                ['`\\uparrow` ↑', '`\\Uparrow` ⇑', '`\\downarrow` ↓', '`\\Downarrow` ⇓'],
+                ['`\\updownarrow` ↕', '`\\Updownarrow` ⇕', '', ''],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - PUNTOS SUSPENSIVOS ::::::::::::::::
+        {
+          title: 'Símbolos - Puntos suspensivos',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`\\ldots` …', '`\\cdots` ⋯', '`\\vdots` ⋮', '`\\ddots` ⋱'],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - OTROS SÍMBOLOS ::::::::::::::::
+        {
+          title: 'Símbolos - Otros símbolos',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`\\infty` ∞', '`\\nabla` ∇', '`\\partial` ∂', '`\\square` □'],
+                ['`\\triangle` △', '`\\angle` ∠', '`\\perp` ⊥', '`\\parallel` ∥'],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SÍMBOLOS - FUNCIONES ::::::::::::::::
+        {
+          title: 'Símbolos - Funciones',
+          content: [
+            {
+              type: 'table',
+              rows: [
+                ['`\\sin` sin', '`\\arcsin` arcsin', '`\\csc` csc', '`\\operatorname{arccsc}` arccsc'],
+                ['`\\cos` cos', '`\\arccos` arccos', '`\\sec` sec', '`\\operatorname{arcsec}` arcsec'],
+                ['`\\tan` tan', '`\\arctan` arctan', '`\\coth` cot', '`\\operatorname{arccoth}` arccot'],
+                ['`\\exp` exp', '`\\operatorname{log}` log', '`\\ln` ln', '`\\lg` lg'],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Es posible declarar nuevos operadores o funciones cargando el paquete <b>amsmath</b> con el comando `\\DeclareMathOperator{comando}{texto}`. Por ejemplo:'
+            },
+            {
+              type: 'p',
+              text: 'Por ejemplo, para obtener las versión de la función seno en español se puede definir `DeclareMathOperator{\sen}{sen}` en el preámbulo y luego utilizar el comando `\\sen` en el cuerpo para obtener la función seno en español.'
+            },
+            {
+              type: 'p',
+              text: 'Otro paquete que incorpora aún más símbolos es <b>amssymb</b>.'
+            },
+          ],
+        },
+        // :::::::::::::::: SUBÍNDICES Y SUPERÍNDICES ::::::::::::::::
+        {
+          title: 'Subíndices y superíndices',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Para poner subíndices se utiliza el comando <b>_</b> y para superíndices <b>^</b>. Si el subíndice o superíndice afecta a más de un carácter, hay que ponerlos entre llaves.' 
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de fórmula con subíndices
+
+                    $$
+                    x_i+y_j=0
+                    $$
+
+                    Ejemplo de fórmula con superíndices
+
+                    $$
+                    x^2+y^2=0
+                    $$
+
+                    Ejemplo de fórmula con subíndices y superíndices
+
+                    $$
+                    x_i^2+y_j^2=0
+                    $$
+
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_formulas_02.png',
+                  alt: 'Subíndices y superíndices',
+                }],
+              ]
+            },
+            { 
+              type: 'p', 
+              text: 'Se pueden escribir subíndices de subíndices o superíndices de superíndices anidando los comandos.' 
+            },
+          ],
+        },
+        // :::::::::::::::: FRACCIONES ::::::::::::::::
+        {
+          title: 'Fracciones',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Para escribir fracciones simples en línea se puede usar el operador aritmético <b>/</b> (por ejemplo 3/4), pero para fracciones más complejas o fracciones en modo display, conviene utilizar el comando `\\frac{num}{den}`, donde num es el numerador y den el denominador.' 
+            },
+            { 
+              type: 'p', 
+              text: 'A su vez, se pueden escribir más fracciones en el numerador o el denominador, anidando este comando.' 
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de fracción en línea $\\frac{x+2}{x^2-2x+1}$.
+
+                    Ejemplo de fracción en modo desplegado
+
+                    $$
+                    \\frac{\\frac{x}{2}+\\frac{2}{3}}{x^2-2x+1}
+                    $$
+
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_formulas_03.png',
+                  alt: 'Fracciones',
+                }],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SUMATORIAS, PRODUCTOS, INTEGRALES Y LÍMITES ::::::::::::::::
+        {
+          title: 'Sumatorias, productos, integrales y límites',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Para escribir <b>sumatorias</b> se utiliza el comando `\\sum_{sub}^{sup}`, donde sub es el subíndice que indica el inicio de la suma y sup es el superíndice que indica el final de la suma. Si se quieren omitir los índices de inicio y final de la suma, basta con el comando `\\sum`.' 
+            },
+            { 
+              type: 'p', 
+              text: 'De manera análoga, para escribir <b>productos</b> se utiliza el comando `\\prod_{sub}^{sup}`, donde sub es el subíndice que indica el inicio del producto y sup es el superíndice que indica el final del producto. Si se quieren omitir los índices de inicio y final del producto, basta con el comando `\\prod`.' 
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de sumatorio
+                    $$
+                    \\sum_{i=1}^{\infty} x^i
+                    $$
+
+                    Ejemplo de productorio
+                    $$
+                    \\prod_{i=1}^n i
+                    $$
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_formulas_04.png',
+                  alt: 'Sumatorias, productos, integrales y límites',
+                }],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Del mismo modo, para escribir <b>integrales definidas</b> se utiliza el comando `\\int_{sub}^{sup}`, donde sub es el subíndice que indica el inicio de la integral y sup es el superíndice que indica el final de la integral.' 
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de integral definida
+                    $$
+                    \\int_a^b f(x)\,dx
+                    $$
+
+                    Ejemplo de integral indefinida
+                    $$
+                    \\int f(x)\,dx
+                    $$
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_formulas_05.png',
+                  alt: 'Sumatorias, productos, integrales y límites',
+                }],
+              ]
+            },
+            {
+              type: 'p',
+              text: 'Finalmente, para escribir <b>límites</b> se utiliza el comando `\\lim_{sub}`, donde sub es el subíndice e indica las variables y el valor al que tienden.' 
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplo de límite
+                    $$
+                    \\lim_{h\\to 0} \\frac{f(a+h)-f(a)}{h}
+                    $$
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_formulas_06.png',
+                  alt: 'Límites',
+                }],
+              ]
+            },
+          ],
+        },
+        // :::::::::::::::: SOMBREROS ::::::::::::::::
+        {
+          title: 'Sombreros',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Es posible poner símbolos encima de otros símbolos, más conocidos como <b>sombreros</b>. Los siguientes comandos sirven para poner distintos tipos de sombreros:' 
+            },
+            {
+              type: 'ul',
+              items: [
+                '`\\bar{...}`: Linea horizontal para un carácter.',
+                '`\\overline{...}`: Línea horizontal para varios caracteres.',
+                '`\\hat{...}`: Ángulo para un carácter.',
+                '`\\widehat{...}`: Ángulo para varios caracteres.',
+                '`\\vec{...}`: Flecha para un carácter.',
+                '`\\overrightarrow{...}`: Flecha para varios caracteres.',
+              ],
+            },
+            {
+              type: 'table',
+              rows: [
+                [{ 
+                  type: 'code', 
+                  ...code('tex', [
+                    `
+                    % CUERPO
+                    \\begin{document}
+                    Ejemplos de sombreros: $\\overline{xy}$, $\\hat{a}$, $\\widehat{abc}$, $\\vec{u}$.
+                    \\end{document}
+                    `
+                  ])
+                }, {
+                  type: 'image',
+                  src: '/imagenes/latex/latex_formulas_07.png',
+                  alt: 'Sombreros',
+                }],
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
     // :::::::::::::::::::::::::::: EJEMPLO CV ::::::::::::::::::::::::::::
     // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
     {

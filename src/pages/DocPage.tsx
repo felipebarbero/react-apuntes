@@ -95,6 +95,7 @@ export default function DocPage() {
                   height={image.height}
                   caption={image.caption ?? ''}
                   compact={image.compact}
+                  center={image.center}
                 />
               ))}
               {section.note && (
@@ -144,6 +145,7 @@ function SectionBlock({ block }: { block: FlowBlock }) {
         height={block.height}
         caption={block.caption ?? ''}
         compact={block.compact}
+        center={block.center}
       />
     );
   }

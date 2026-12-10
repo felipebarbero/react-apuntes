@@ -96,6 +96,7 @@ export default function ZoomImage({
   height,
   caption,
   compact = false,
+  center = false,
 }: {
   src: string;
   alt: string;
@@ -103,6 +104,7 @@ export default function ZoomImage({
   height: number | string | undefined | null | '';
   caption: string;
   compact?: boolean;
+  center?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const figureRef = useRef<HTMLElement>(null);
@@ -162,7 +164,7 @@ export default function ZoomImage({
   const box = grown ? standard : preview;
 
   return (
-    <figure ref={figureRef} className="zoom-figure my-3">
+    <figure ref={figureRef} className={`zoom-figure my-3${center ? ' is-centered' : ''}`}>
       {compact ? (
         <span
           className={`zoom-shot${box ? ' is-measured' : ''}${phase !== 'idle' ? ' is-animating' : ''}`}

@@ -619,6 +619,10 @@ html[data-hand-motion='hidden'] .sidebar .nav-pills .nav-link.active {
   overflow: visible;
 }
 
+.zoom-figure.is-centered {
+  text-align: center;
+}
+
 .zoom-image {
   display: inline-block;
   max-width: 100%;

@@ -4,7 +4,7 @@ import { code } from '../code.ts';
 
 export const godot = {
   id: 'godot',
-  title: 'Godot',
+  title: 'Godot (básico)',
   icon: '/imagenes/categorias-iconos/godot.svg',
   description: 'Motor de videojuegos multiplataforma de código abierto.',
   version: '4.7',
@@ -77,9 +77,9 @@ export const godot = {
                 ['29. <b>TileSet y TileMapLayer</b>', '30. <b>Camera2D</b>', '31. <b>State</b>', '32. <b>State Machine</b>'],
                 ['33. <b>Collision Layer / Mask</b>', '34. <b>Raycast</b>', '35. <b>Area2D</b>', '36. <b>HurtBox y HitBox</b>'],
                 ['37. <b>Timer</b>', '38. <b>Recurso</b>', '39. <b>Packed Scene</b>', '40. <b>Spawner</b>'],
-                ['41. <b>Preload vs Load</b>', '', '', ''],
-                ['', '', '', ''],
-                ['', '', '', ''],
+                ['41. <b>Preload vs Load</b>', '42. <b>Group</b>', '43. <b>Scene Group vs Global Group</b>', '44. <b>queue_free()</b>'],
+                ['45. <b>Custom signal</b>', '46. <b>HUD | CanvasLayer</b>', '47. <b>Sonido | AudioStream</b>', '48. <b>Cambiar Escenas</b>'],
+                ['49. <b>Autoload</b>', '50. <b>El Juego Completo</b>', '', ''],
               ],
             },
           ],
@@ -1203,17 +1203,17 @@ export const godot = {
       ],
     },
     // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-    // :::::::::::::::::::::::::::: SEÑALES ::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: SIGNALS ::::::::::::::::::::::::::::
     // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
     {
-      slug: 'godot-senales',
-      title: 'Señales',
-      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot senales', 'godot senales conceptos'],
+      slug: 'godot-signals',
+      title: 'Signals',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot signals', 'godot signals conceptos'],
       summary: '',
       sections: [
-        // :::::::::::::::: QUE ES SEÑALES EN GODOT? ::::::::::::::::
+        // :::::::::::::::: QUE ES SIGNALS EN GODOT? ::::::::::::::::
         {
-          title: 'Que son las Señales en Godot?',
+          title: 'Que son las Signals en Godot?',
           content: [
             { 
               type: 'p', 
@@ -1225,7 +1225,7 @@ export const godot = {
             },
             { 
               type: 'p', 
-              text: 'En vez de tener que hacer todo eso, el enemigo podría simplemente <b>emitir una señal (signal)</b> cuando muere (como avisando "ya morí"). Luego, cualquier cosa interesada en ese evento puede <b>escuchar y reaccionar a esa señal</b>.' 
+              text: 'En vez de tener que hacer todo eso, el enemigo podría simplemente <b>emitir una signal (señal)</b> cuando muere (como avisando "ya morí"). Luego, cualquier cosa interesada en ese evento puede <b>escuchar y reaccionar a esa signal</b>.' 
             },
             {
               type: 'image',
@@ -3156,28 +3156,692 @@ export const godot = {
             },
             { 
               type: 'p', 
-              text: '',
+              text: 'Registras <b>"enemigos"</b> como un <b>"global group"</b> una sola vez para todo el proyecto. Ahora cuando abre el "bosque", "mazmorra", "castillo" o incluso el "desierto", el grupo de "enemigos" ya esta ahi disponible para usar.',
             },
             { 
               type: 'p', 
-              text: 'Entonces el <b>"grupo"</b> no cambia lo que el nodo es, solamente te da una <b>forma de organizar nodos que tienen algo en comun</b>',
+              text: 'Puedes hacer lo mismo para grupos como "coleccionables", "interactuables", "dañables", etc. Estas son categorias que hacen sentido en varias escenas.',
             },
             {
               type: 'image',
               compact: true,
-              src: '/imagenes/godot/godot_conceptos_basicos_42-3.png',
+              src: '/imagenes/godot/godot_conceptos_basicos_43-3.png',
               alt: 'Conceptos basicos de Godot',
             },
             { 
               type: 'p', 
-              text: 'Nodos distintos conectados por una misma categoría compartida.',
+              text: 'Ahora, esta es la parte mas importante, <b>"scene groups"</b> y <b>"global groups"</b> no se comportan diferente en el juego. "global group" no significa que los nodos dentro de este sea "globales", no significa que esos nodos siempre existan, y tampoco crea una lista especial de esos nodos.',
+            },
+            { 
+              type: 'p', 
+              text: 'La diferencia esta en donde esta definido el "grupo" y como organizas tu proyecto.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_43-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, piensalo como esto, "scene group" es un grupo que proviene de la escena con la que estas trabajando actualmente, en cambio "global group" es un grupo registrado para todo el proyecto y listo para usarse en distintas escenas.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_43-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Mismo sistema de grupos, diferente alcance para organizar tu proyecto.',
             },
             { 
               type: 'alert',
               variant: 'primary',
-              title: 'Group',
+              title: 'Scene Groups vs Global Groups',
               paragraphs: [
-                '<b>Agrupa una vez, llamalos a todos</b>',
+                '<b>"scene group"</b> = una escena',
+                '<b>"global group"</b> = todo el proyecto',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: QUE SIGNIFICA QUEUE_FREE() EN GODOT? ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-queue_free',
+      title: 'queue_free()',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot queue_free', 'godot queue_free conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA QUEUE_FREE() EN GODOT? ::::::::::::::::
+        {
+          title: 'Que significa queue_free() en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que un enemigo llega a 0 HP, el enemigo esta muerto, entonces ahora queremos <b>removerlo del juego</b>. Tenemos un pequeño problema, el enemigo aun podría estar corriendo código detras de la escena, otros nodos aún podrían estar interactuando con el, por lo que removerlo podría ser arriesgado.',
+            },
+            { 
+              type: 'p', 
+              text: 'Por esto Godot nos entrega el metodo <b>queue_free()</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_44-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El nombre nos explica exactamente lo que hace, <b>"queue"</b> (pon algo en una linea de espera) + <b>"free"</b> (remueve ese objeto y libera la memoria que estaba usando).',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_44-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces cuando llamamos el metodo `enemy.queue_free()` le estamos diciendo a Godot "Este nodo hay que removerlo, pero hazlo de forma segura cuando este frame termine" ',
+            },
+            { 
+              type: 'p', 
+              text: 'Y Godot pone el nodo en una cola (queue) para que el resto del frame pueda terminar, y luego lo remueve del arbol de escenas',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_44-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, `free()` significa "remuevelo ahora", mientras que `queue_free()` significa "Ponlo en la cola y remuevelo de forma segura al final del frame" ',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_44-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Por esto "queue_free()" es comunmente usado cuando "los enemigos mueren", "las balas chocan contra algo" u "objetos temporales ya no son necesarios".',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'queue_free()',
+              paragraphs: [
+                'Remueve un nodo de forma segura al final del frame',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: CUSTOM SIGNAL ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-custom-signal',
+      title: 'Custom signal',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot custom signal', 'godot custom signal conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA CUSTOM SIGNAL EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es una Custom Signal en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que un enemigo acaba de morir en tu juego, pero tu puntuacion se mantiene en zero. El enemigo sabe que acaba de morir, pero el sistema de puntuacion nunca se enteró de eso, entonces para solucionar esto debemos darle al enemigo una forma de anunciar lo que pasó.',
+            },
+            { 
+              type: 'p', 
+              text: 'En su script podemos declarar una <b>signal (señal)</b> llamada "died" (murio). Piensa en ello como un <b>mensaje</b> que el enemigo puede enviar.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_45-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora nuestro spawner crea un nuevo enemigo, pero antes de que se integre al juego conectamos su <b>signal "died"</b> a una <b>funcion</b> que añade un punto.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_45-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Hacemos esto por cada nuevo enemigo, y cuando su vida llega a zero, el enemigo <b>emite la signal (señal)</b>. Esto significa "Envía el mensaje ahora", <b>las funciones conectadas se ejecutan</b> y la puntuacion sube.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_45-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Luego podemos "encolar" (queue) el enemigo para su eliminación (<b>queue_free()</b>), pero recuerda esto: eliminar al enemigo no fue el mensaje, enviamos el mensaje nosotros mismos.',
+            },
+            { 
+              type: 'p', 
+              text: 'Declara la signal (señal), conecta la funcion que "escucha", y emite la signal cuano ocurra',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_45-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora cada enemigo puede "anunciar" su muerte y el juego puede reaccionar a eso.',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Custom Signal',
+              paragraphs: [
+                'Declara -> conecta -> emite',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: HUD | CanvasLayer ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-hud-canvaslayer',
+      title: 'HUD | CanvasLayer',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot hud', 'godot hud conceptos', 'godot canvaslayer', 'godot canvaslayer conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE ES UN HUD EN GODOT? ::::::::::::::::
+        {
+          title: 'Que es un HUD en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'El jugador recoge una moneda y la puntuación sube, entonces colocas un nodo <b>Label</b> y muestras la puntuación en el. Funciona, pero luego el jugador camina hacia su derecha y la camara lo sigue, pero la puntuación <b>sale de la pantalla</b>, porque pasa esto?.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_46-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Esto pasa porque ese <b>Label</b> vive en el <b>mundo del juego</b> y la camara se mueve atraves del juego. Todo en el mundo se mueve en pantalla, incluyendo nuestro texto, pero la puntuacion deberia <b>quedarse en un mismo lugar sin importar donde este la camara</b>, y para eso es que es un <b>CanvasLayer</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_46-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Si nos fijamos en el nombre, <b>"Canvas"</b> (superficie donde godot dibuja el juego) + <b>"Layer"</b> (capa separada por sobre la superficie). Entonces un <b>CanvasLayer dibuja sus hijos en su propia capa</b> y <b>la cámara no mueve esa capa</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_46-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, dentro de <b>CanvasLayer</b> colocamos nuestros nodos de UI, como <b>"Label"</b> para la puntuación y <b>"ProgressBar"</b> para la barra de vida.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_46-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora si mueves la camara de nuevo, el mapa se mueve con ella, pero la puntuación y la barra de vida se mantienen justo donde estaban.',
+            },
+            { 
+              type: 'p', 
+              text: 'Los juegos llaman a esto <b>"HUD" (Heads Up Display)</b>, información que puedes leer sin quitar tus ojos de la acción del juego.',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora nota quien hace cada cosa. El <b>juego</b> mantiene la puntuación y el <b>HUD</b> solo la muestra. Cuando la puntuación cambia, actualizamos el texto del <b>Label</b>, y cuando la vida cambia actualizamos el valor de la barra. ',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_46-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'HUD | CanvasLayer',
+              paragraphs: [
+                '<b>CanvasLayer</b> = capa que la cámara no mueve',
+                '<b>HUD</b> = Se mantiene en pantalla',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: SONIDO | AUDIOSTREAM ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-sonido-audiostream',
+      title: 'Sonido | AudioStream',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot sonido', 'godot sonido conceptos', 'godot audiostream', 'godot audiostream conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: COMO USAR SONIDOS EN GODOT? ::::::::::::::::
+        {
+          title: 'Como usar Sonidos en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Tu espada golpea a un enemigo, ves el hit, pero se siente extrañamente vacío. Ahora reproduscamos un <b>sonido corto de impacto</b> en el momento exacto. Misma imagen, pero ahora el golpe se siente real.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_47-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, como reproducimos un <b>sonido</b> en Godot?. Usamos un nodo llamado <b>AudioStreamPlayer</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'El nombre nos dice exactamente lo que hace. <b>"Audio"</b> (es acerca de sonido) + <b>"Stream"</b> (el sonido que se reproduce en un lapso de tiempo) + <b>"Player"</b> (reproductor de sonidos).',
+            },
+            { 
+              type: 'p', 
+              text: 'Le damos un <b>archivo de sonido</b> en su propiedad <b>"stream"</b>, y cuando el golpe ocurre, llamamos a su metodo <b>`play()`</b> para reproducirlo.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_47-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Hay dos versiones que usaras mas mayormente. <b>"AudioStreamPlayer"</b> que <b>suena igual en todas partes</b> y es buena opcion para <b>musica o clics de menú</b>. Y <b>"AudioStreamPlayer2D"</b> que <b>proviene de un "lugar" en tu juego 2D</b>, entonces si el enemigo esta a la izquierda de la pantalla, lo escucharás mas a la izquierda, y mientras mas lejos esté, mas despacio lo escucharás.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_47-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Hay que tener en cuenta una cosa, si el reproductor de sonido es parte del nodo del enemigo y el enemigo es "eliminado", el sonido se dentendrá inmediatamente, ya que el enemigo fue eliminado junto con ello.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_47-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Para evitar lo anterior, <b>reproduce el sonido desde algo que permanezca en juego</b>, o <b>remueve el enemigo despues de que el sonido termine</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_47-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, un AudioStreamPlayer mantiene un sonido y lo reproduce cuando llamamos a su metodo `play()`, y su version 2D le da a ese sonido un lugar en el mundo 2D.',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'AudioStreamPlayer',
+              paragraphs: [
+                'Mantiene un sonido y `play()` lo reproduce',
+                '<b>2D</b> = En un lugar del mundo 2D',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: CAMBIAR ESCENAS ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-cambiar-escena',
+      title: 'Cambiar Escenas',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot cambiar escena', 'godot cambiar escena conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: COMO CAMBIAR DE ESCENA EN GODOT? ::::::::::::::::
+        {
+          title: 'Como cambiar de escena en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Imagina que tu jugador pierde toda su vida y la ronda termina (Game Over). Ahora queremos dejar el juego y <b>mostrar una pantalla de "Game Over"</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces tenemos un problema, como reemplazamos una escena por otra? Para esto Godot nos entrega el metodo <b>`change_scene_to_file()`</b> para hacerlo.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_48-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El nombre nos dice exactamente lo que hace. <b>"change scene"</b> (reemplaza la escena actual) + <b>"to file"</b> (usa otra escena guardada como archivo en nuestro proyecto).',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces podemos escribir <b>`get_tree().change_scene_to_file("res://escenas/game_over.tscn")`</b> para cambiar a la escena que queramos usar.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_48-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, la escena actual del juego será <b>removida</b> y la nueva escena será la <b>nueva escena actual</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_48-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora imagina que el jugador presiona <b>"Intentarlo otra vez"</b>, por lo que queremos ir de vuelta al juego, entonces cambiamos la escena nuevamente pero esta vez a "Escena del Juego", y una <b>nueva escena es creada</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Pero Godot tambien nos da otra función útil llamada <b>`reload_current_scene()`</b>. Y tal como su nombre lo indica, lo que hace es <b>recargar la escena actual</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, si estas jugando un nivel y quieres <b>reiniciar ese mismo nivel</b>, `reload_current_scene()` puede recrearlo.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_48-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Pero nota la diferencia importante, si estamos en la escena de "Game Over" y llamamos a <b>`reload_current_scene()`</b>, Godot recargara la escena de "Game Over" porque esa es la escena actual. Entonces si quieres otra escena, simplemente usa <b>`change_scene_to_file()`</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_48-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Y una ultima cosa importante, <b>cambiar escenas no reinicia el juego</b>. Algunos datos pueden existir <b>fuera de la escena actual</b> y sobrevivir el cambio de escena.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_48-6.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, al reiniciar el juego debes plantearte dos preguntas importantes: Que escena deberia estar activa ahora? y qué información del juego debería reiniciarse?',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Cambiar Escenas',
+              paragraphs: [
+                '<b>change_scene_to_file()</b> = Cambia a una escena específica',
+                '<b>reload_current_scene()</b> = Reinicia la escena actual',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: AUTOLOAD ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-autoload',
+      title: 'Autoload',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot autoload', 'godot autoload conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: QUE SIGNIFICA AUTOLOAD EN GODOT? ::::::::::::::::
+        {
+          title: 'Que significa Autoload en Godot?',
+          content: [
+            { 
+              type: 'p', 
+              text: 'El nombre <b>"Autoload"</b> es bastante directo, significa <b>"carga automáticamente"</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'Imagina que tienes un <b>"GameManager"</b> que guarda cosas como puntuación, monedas, nivel actual, o incluso la configuración de tu juego.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_49-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora imagina que cada vez que cambias escenas tienes que crear un nuevo "GameManager", esto sería un problema, ya que tu antigua puntuacion desaparecería, tu configuración se reiniciaria, etc.',
+            },
+            { 
+              type: 'p', 
+              text: 'En vez de eso puedes hacer el <b>"GameManager"</b> un <b>"Autoload"</b>. Godot <b>lo carga de forma automática cuando inicia el juego</b> y lo mantiene <b>disponible</b> mientras te mueves entre escenas.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_49-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Entonces, tu <b>menu</b> puede usarlo, tu <b>nivel</b> puede usarlo y tu <b>UI</b> puede usarlo, y todos estan hablandole al mismo <b>"GameManager"</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_49-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Es por esto que los "Audotloads" tambien son usados como un <b>Singleton</b>. <b>"Singleton"</b> simplemente significa <b>una instancia compartida</b>.',
+            },
+            { 
+              type: 'p', 
+              text: 'No creas un GameManager por cada escena, solo mantienes una instancia y todo el juego puede usarla.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_49-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Autoload',
+              paragraphs: [
+                '<b>"Autoload"</b> = Carga automáticamente',
+                '<b>"Singleton"</b> = Una instancia compartida',
+              ]
+            },
+          ],
+        },
+      ],
+    },
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // :::::::::::::::::::::::::::: AUTOLOAD ::::::::::::::::::::::::::::
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    {
+      slug: 'godot-juego-completo',
+      title: 'El Juego Completo',
+      keywords: ['Godot', 'game development', 'game engine', 'game engine godot', 'game engine godot engine', 'godot juego completo', 'godot juego completo conceptos'],
+      summary: '',
+      sections: [
+        // :::::::::::::::: EL JUEGO COMPLETO ::::::::::::::::
+        {
+          title: 'El juego completo en Godot',
+          content: [
+            { 
+              type: 'p', 
+              text: 'Presiono "Jugar" ahora y como puedes ver un pequeño juego comienza. Un héroe, algunos enemigos, y una puntuación.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-1.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Pareciera una única cosa, pero esta hecho de muchas <b>piezas pequeñas</b>, y cada pieza tiene un trabajo específico. Echemos un vistazo a algunas de ellas.',
+            },
+            { 
+              type: 'p', 
+              text: 'El suelo es un <b>TileMapLayer</b> pintado con <b>tiles</b> de un <b>TileSet</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-2.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El héroe es una <b>escena</b> con un <b>CharacterBody2D</b> como su cuerpo, un <b>CollisionShape2D</b> que le da su forma, y un <b>AnimatedSprite2D</b> le da su animación de caminar.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-3.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Tambien un <b>Camera2D</b> es hijo del héroe y lo sigue a todos lados en cada <b>frame</b> de <b>_physics_process()</b>, donde <b>Input.get_vector()</b> lee la acción de movimiento del jugador.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-4.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: '<b>"direction"</b> * <b>"speed"</b> nos da <b>"velocity"</b>, y <b>move_and_slide()</b> mueve al héroe con esa dirección mientras verifica <b>colisiones</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-5.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Ahora los <b>enemigos</b>. Un <b>Timer</b> cuenta el tiempo y luego su <b>Signal de timeout</b> ejecuta el <b>Spawner</b> del enemigo, el cual toma la <b>PackedScene</b> del enemigo y crea una nueva <b>instancia</b> de este y la añade al <b>árbol de escenas</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-6.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Cada enemigo es una <b>instancia separada</b>, con su propia vida, y cada una corres su propia <b>State Machine</b>: "idle" hasta que el héroe entre a su <b>Area2D</b>, luego "chase". Un <b>RayCast2D</b> verifica que no haya muros que bloqueen su vision.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-7.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El héroe ahora puede blandir su espada, y la <b>HitBox</b> de la espada puede superponerse a la <b>HurtBox</b> del enemigo, y el enemigo toma <b>daño</b>.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-8.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'Cuando la vida del enemigo llega a cero, el enemigo emite su "died" <b>Signal</b> y luego llama a <b>queue_free()</b>. El juego escucha la signal, reproduce el <b>sonido</b> desde un nodo que permanece en la escena, y añade un punto en el <b>GameManager</b>, un <b>Autoload</b> que todos pueden usar.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-9.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'p', 
+              text: 'El HUD en su propio <b>CanvasLayer</b> muestra la nueva puntuación, y cuando el héroe muere cambiamos la escena a la de "Game Over". Luego podemos presionar "Intentar otra vez" y la escena se carga nuevamente.',
+            },
+            {
+              type: 'image',
+              compact: true,
+              src: '/imagenes/godot/godot_conceptos_basicos_50-10.png',
+              alt: 'Conceptos basicos de Godot',
+            },
+            { 
+              type: 'alert',
+              variant: 'primary',
+              title: 'Un juego completo',
+              paragraphs: [
+                'Un juego = muchas piezas pequeñas',
               ]
             },
           ],

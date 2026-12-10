@@ -38,6 +38,7 @@
 //     { type: 'alert', variant: 'info', title: 'opcional', text: 'Un aviso entre los párrafos.' },
 //     { type: 'image', src: '/imagenes/foto.png', alt: 'qué se ve', width: 420 },
 //     { type: 'image', src: '/imagenes/foto.png', alt: 'qué se ve', compact: true },
+//     { type: 'image', src: '/imagenes/foto.png', alt: 'qué se ve', center: true },
 //     { type: 'p', text: 'Otro párrafo, después de la imagen.' },
 //     { type: 'ul', items: ['una viñeta', 'otra'] },
 //     { type: 'note', text: 'una nota' },
@@ -52,6 +53,7 @@
 //   code('css', ['.btn { color: white; }'])
 //   code('terminal', ['npm install'])
 // El texto acepta el mismo formato. width y height funcionan como en una imagen suelta.
+// center: true la deja centrada en horizontal en la página.
 // compact: true la muestra chica, dentro de 200×200 px y sin deformarla (cerca de 100×200).
 // Un ícono pegado a esa foto la lleva al tamaño normal en 0.5 s, y otro igual la devuelve
 // al tamaño chico. El clic en la foto ya grande la abre a tamaño real.
@@ -69,7 +71,7 @@
 //     paragraphs: ['primer párrafo', 'segundo párrafo'],
 //     text: 'un solo párrafo; también puede ser una lista de párrafos',
 //   }]
-//   images: [{ src, alt, width, height, caption, compact }]
+//   images: [{ src, alt, width, height, caption, compact, center }]
 //   note: '...'
 //   code: code('jsx', ['linea'])
 //
@@ -125,6 +127,7 @@ export type FlowBlock = {
   height?: number | string;
   caption?: string;
   compact?: boolean;
+  center?: boolean;
   language?: string;
   value?: string;
   headers?: readonly TableCell[];
@@ -150,6 +153,7 @@ export type Section = {
     height?: number | string;
     caption?: string;
     compact?: boolean;
+    center?: boolean;
   }[];
   note?: string;
   code?: { language: string; value: string };
